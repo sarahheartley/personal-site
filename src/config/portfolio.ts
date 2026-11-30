@@ -65,10 +65,18 @@ export const profile: Profile = {
   },
 };
 
+/**
+ * Switches for sections that are built but not live yet. Flip `gameDev` to
+ * true to show the pixel-art overworld map (and its nav link and buttons).
+ */
+export const features = {
+  gameDev: false,
+};
+
 export const navLinks: NavLink[] = [
   { label: "About", href: "/#about" },
   { label: "Projects", href: "/projects/" },
-  { label: "Game dev", href: "/#game-dev" },
+  ...(features.gameDev ? [{ label: "Game dev", href: "/#game-dev" }] : []),
   { label: "Contact", href: "#contact" },
 ];
 

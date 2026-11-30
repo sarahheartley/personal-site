@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { profile } from "@/config/portfolio";
+import { features, profile } from "@/config/portfolio";
 
 export function Hero() {
   return (
@@ -29,9 +29,11 @@ export function Hero() {
             View projects
             <span aria-hidden="true">→</span>
           </Link>
-          <Link href="/#game-dev" className="btn btn-ghost">
-            Explore the game dev map
-          </Link>
+          {features.gameDev && (
+            <Link href="/#game-dev" className="btn btn-ghost">
+              Explore the game dev map
+            </Link>
+          )}
           {profile.resumeUrl && (
             <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
               Resume

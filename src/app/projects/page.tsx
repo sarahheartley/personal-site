@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { profile, projects } from "@/config/portfolio";
+import { features, profile, projects } from "@/config/portfolio";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -22,7 +22,11 @@ export default function ProjectsPage() {
             as="h1"
             eyebrow="Projects"
             title="Things I've built"
-            description="General software projects: apps, tools and experiments. Game projects live on the overworld map."
+            description={
+              features.gameDev
+                ? "General software projects: apps, tools and experiments. Game projects live on the overworld map."
+                : "Apps, tools and experiments."
+            }
           />
         </div>
 
@@ -32,9 +36,11 @@ export default function ProjectsPage() {
           ))}
         </div>
 
-        <Link href="/#game-dev" className="btn btn-ghost mt-12">
-          Visit the game dev map →
-        </Link>
+        {features.gameDev && (
+          <Link href="/#game-dev" className="btn btn-ghost mt-12">
+            Visit the game dev map →
+          </Link>
+        )}
       </div>
     </section>
   );
