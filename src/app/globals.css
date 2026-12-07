@@ -1,233 +1,103 @@
 @import "tailwindcss";
 
-/* Day is the default; night is applied by setting data-theme="night" on
-   <html> (see src/lib/theme.ts). */
-:root {
-  --page: #fbfaf8;
-  --panel: #ffffff;
-  --soft: #f3f0ec;
-  --ink: #1c1917;
-  --muted: #6b6560;
-  --line: #e7e2dc;
-  --accent: #d63a7c;
-  --on-accent: #ffffff;
-  --accent-soft: #fde4ef;
-  --on-accent-soft: #9c2f60;
-  --glow: rgba(214, 58, 124, 0.14);
-
-  /* Overworld map */
-  --map-sky: #9fd8f2;
-  --map-grass: #77c063;
-  --map-grass-2: #6cb558;
-  --map-path: #e8c98e;
-  --map-path-edge: #b98a52;
-  --map-water: #5cb3e6;
-  --map-water-2: #8fd0f2;
-  --map-ink: #2b1b24;
-  color-scheme: light;
-}
-
-:root[data-theme="night"] {
-  --page: #0e0d14;
-  --panel: #17151f;
-  --soft: #1e1b29;
-  --ink: #f4f2f8;
-  --muted: #a39fb3;
-  --line: #2a2738;
-  --accent: #f47fb2;
-  --on-accent: #2a0f1e;
-  --accent-soft: #3a1d33;
-  --on-accent-soft: #f8b9d4;
-  --glow: rgba(244, 127, 178, 0.12);
-
-  --map-sky: #1b1840;
-  --map-grass: #2f6148;
-  --map-grass-2: #2a5841;
-  --map-path: #8c7a64;
-  --map-path-edge: #5a4a3e;
-  --map-water: #23407a;
-  --map-water-2: #34599a;
-  --map-ink: #f4f2f8;
-  color-scheme: dark;
-}
-
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-pixel: var(--font-press-start);
-
-  --color-page: var(--page);
-  --color-panel: var(--panel);
-  --color-soft: var(--soft);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-on-accent-soft: var(--on-accent-soft);
+  --font-display: var(--font-nunito);
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
-  background-color: var(--page);
-  color: var(--ink);
+  background-color: #fffbf7;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgb(253 186 116 / 0.25) 0%, transparent 42%),
+    radial-gradient(circle at 88% 12%, rgb(244 114 182 / 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 75% 78%, rgb(125 211 252 / 0.28) 0%, transparent 38%),
+    radial-gradient(circle at 18% 82%, rgb(167 139 250 / 0.2) 0%, transparent 36%),
+    linear-gradient(180deg, #fffbf7 0%, #fff5f7 45%, #f0f9ff 100%);
+  background-attachment: fixed;
+  color: #475569;
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Fade colors when day turns to night. */
-@layer base {
-  body,
-  body * {
-    transition:
-      background-color 0.5s ease,
-      border-color 0.5s ease,
-      color 0.5s ease;
-  }
+.font-display {
+  font-family: var(--font-nunito), var(--font-geist-sans), ui-sans-serif, sans-serif;
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, #ec4899 0%, #a855f7 45%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 ::selection {
-  background-color: var(--accent-soft);
-  color: var(--on-accent-soft);
+  background-color: rgb(251 207 232 / 0.8);
+  color: #9d174d;
 }
 
-@layer components {
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border-radius: 9999px;
-    padding: 0.7rem 1.25rem;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition:
-      transform 0.15s ease,
-      background-color 0.5s ease,
-      border-color 0.2s ease,
-      color 0.5s ease;
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
   }
-
-  .btn:hover {
-    transform: translateY(-1px);
-  }
-
-  .btn-primary {
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-
-  .btn-ghost {
-    border: 1px solid var(--line);
-    background: var(--panel);
-    color: var(--ink);
-  }
-
-  .btn-ghost:hover {
-    border-color: var(--muted);
-  }
-
-  .btn:focus-visible,
-  .focus-ring:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  .card {
-    border: 1px solid var(--line);
-    background: var(--panel);
-    border-radius: 1.25rem;
-  }
-
-  /* Chunky 8-bit button used by the overworld controls. */
-  .pixel-btn {
-    font-family: var(--font-press-start), monospace;
-    font-size: 10px;
-    line-height: 1;
-    padding: 0.8rem 0.9rem;
-    background: #fff3df;
-    color: #2b1b24;
-    box-shadow:
-      0 -3px 0 0 #2b1b24,
-      0 3px 0 0 #2b1b24,
-      -3px 0 0 0 #2b1b24,
-      3px 0 0 0 #2b1b24,
-      inset 0 -4px 0 0 #e0caa6;
-    transition: transform 0.08s steps(2);
-  }
-
-  .pixel-btn:active {
-    transform: translateY(2px);
-  }
-
-  .pixel-btn:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 5px;
-  }
-
-  .pixel-btn[aria-pressed="true"] {
-    background: #ffd84a;
-  }
-}
-
-/* Show elements only in one theme. */
-:root[data-theme="night"] .day-only,
-:root:not([data-theme="night"]) .night-only {
-  display: none;
-}
-
-/* Level detail dialog */
-.level-dialog::backdrop {
-  background: rgba(14, 10, 24, 0.6);
-  backdrop-filter: blur(3px);
-}
-
-.level-dialog[open] {
-  animation: dialog-pop 0.22s steps(4);
-}
-
-@keyframes dialog-pop {
-  from {
-    transform: scale(0.85);
-    opacity: 0;
-  }
-}
-
-.map-node-pulse {
-  animation: node-pulse 1.2s steps(2) infinite;
-}
-
-@keyframes node-pulse {
   50% {
-    opacity: 0.35;
+    transform: translateY(-16px) rotate(3deg);
   }
 }
 
-.map-water {
-  animation: water-shimmer 1.6s steps(2) infinite;
-}
-
-@keyframes water-shimmer {
+@keyframes float-delayed {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
   50% {
-    opacity: 0.4;
+    transform: translateY(-12px) rotate(-3deg);
   }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 6.5s ease-in-out infinite;
+}
+
+.animate-pop:hover {
+  animation: pop 0.35s ease-in-out;
+}
+
+.dot-pattern {
+  background-image: radial-gradient(circle, rgb(244 114 182 / 0.12) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.section-surface {
+  background: rgb(255 255 255 / 0.55);
+  backdrop-filter: blur(8px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .btn:hover {
-    transform: none;
-  }
-
-  .map-node-pulse,
-  .map-water,
-  .level-dialog[open] {
+  .animate-float,
+  .animate-float-delayed,
+  .animate-pop:hover {
     animation: none;
   }
 }

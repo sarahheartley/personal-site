@@ -1,16 +1,13 @@
-import { About } from "@/components/sections/About";
-import { GameDev } from "@/components/sections/GameDev";
+import { AboutSkills } from "@/components/sections/AboutSkills";
 import { Hero } from "@/components/sections/Hero";
-import { ProjectsLink } from "@/components/sections/Projects";
-import { features } from "@/config/portfolio";
+import { Projects } from "@/components/sections/Projects";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <ProjectsLink />
-      {features.gameDev && <GameDev />}
-      <About />
+      <AboutSkills />
+      <Projects />
     </>
   );
 }
