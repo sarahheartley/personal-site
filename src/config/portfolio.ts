@@ -106,5 +106,5 @@ export const projectsNotice = {
   title: "Selected Projects",
   description:
     "A curated showcase of recent work will be published here shortly.",
-  message: "Stay tuned — projects are on the way.",
+  message: "A few write-ups are in progress and will be posted here soon.",
 };
