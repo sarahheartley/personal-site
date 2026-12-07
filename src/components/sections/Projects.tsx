@@ -1,26 +1,36 @@
-import Link from "next/link";
-import { projects } from "@/config/portfolio";
+import { projects, projectsNotice } from "@/config/portfolio";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ProjectCard } from "@/components/ui/ProjectCard";
 
-/** Home page entry point to the full projects page. */
-export function ProjectsLink() {
+export function Projects() {
+  const hasProjects = projects.length > 0;
+
   return (
-    <section id="projects" className="scroll-mt-20 px-4 py-10 sm:px-6 lg:px-8">
+    <section id="projects" className="px-4 py-24 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        <Link
-          href="/projects/"
-          className="card focus-ring group flex flex-col gap-6 p-8 transition-shadow hover:shadow-[0_16px_50px_-16px_var(--glow)] sm:flex-row sm:items-center sm:justify-between sm:p-10"
-        >
-          <div>
-            <p className="text-sm font-medium text-accent">Projects</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Apps, tools and other things I&apos;ve built</h2>
-            <p className="mt-3 text-muted">
-              {projects.map((project) => project.title).join(" · ")}
+        <SectionHeading
+          eyebrow="Portfolio"
+          title={projectsNotice.title}
+          description={projectsNotice.description}
+        />
+
+        {hasProjects ? (
+          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project, index) => (
+              <ProjectCard key={project.id} project={project} index={index} />
+            ))}
+          </div>
+        ) : (
+          <div className="mt-12 rounded-3xl border border-pink-100 bg-white/80 px-8 py-14 text-center shadow-lg shadow-pink-100/40">
+            <p className="font-display text-2xl font-bold text-slate-800">
+              {projectsNotice.message}
+            </p>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-500">
+              This section will highlight selected projects with descriptions,
+              tech stacks, and links. Check back soon.
             </p>
           </div>
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-xl text-on-accent transition-transform group-hover:translate-x-1" aria-hidden="true">
-            →
-          </span>
-        </Link>
+        )}
       </div>
     </section>
   );

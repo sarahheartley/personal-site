@@ -1,66 +1,105 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { navLinks, profile } from "@/config/portfolio";
-import { ThemeClock } from "@/components/layout/ThemeClock";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const close = () => setMobileOpen(false);
+
+  const handleNavClick = () => {
+    setMobileOpen(false);
+  };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-page/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="focus-ring flex items-center gap-2.5 rounded-md font-semibold tracking-tight" onClick={close}>
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent text-sm font-bold text-on-accent">
-            {profile.firstName[0]}
+    <header className="sticky top-0 z-50 border-b-2 border-pink-100 bg-white/90 shadow-sm shadow-pink-100/40 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <a
+          href="#hero"
+          className="font-display text-xl font-extrabold tracking-tight text-slate-800 transition-transform hover:scale-105"
+          onClick={handleNavClick}
+        >
+          {profile.name.split(" ")[0]}
+          <span className="bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent">
+            .
           </span>
-          {profile.name}
-        </Link>
+        </a>
 
-        <nav className="ml-auto hidden items-center gap-1 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-2 md:flex" aria-label="Main">
           {navLinks.map((link) => (
-            <Link
+            <a
               key={link.href}
               href={link.href}
-              className="focus-ring rounded-full px-3 py-2 text-sm text-muted hover:bg-soft hover:text-ink"
+              className="rounded-full px-4 py-2 text-sm font-semibold text-slate-600 transition-all hover:bg-pink-100 hover:text-pink-600"
             >
               {link.label}
-            </Link>
+            </a>
           ))}
+          <a
+            href={profile.social.email}
+            className="ml-2 rounded-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-500 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-pink-300/40 transition-all hover:shadow-lg"
+          >
+            Contact
+          </a>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 md:ml-2">
-          <ThemeClock />
-          <button
-            type="button"
-            className="focus-ring grid h-9 w-9 place-items-center rounded-full border border-line md:hidden"
-            aria-expanded={mobileOpen}
-            aria-label="Toggle navigation menu"
-            onClick={() => setMobileOpen((open) => !open)}
+        <button
+          type="button"
+          className="inline-flex items-center justify-center rounded-full border-2 border-pink-200 bg-white p-2.5 text-pink-500 transition-all hover:border-pink-300 hover:bg-pink-50 md:hidden"
+          aria-expanded={mobileOpen}
+          aria-label="Toggle navigation menu"
+          onClick={() => setMobileOpen((open) => !open)}
+        >
+          <svg
+            className="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={2}
+            stroke="currentColor"
+            aria-hidden="true"
           >
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
-              {mobileOpen ? (
-                <path strokeLinecap="round" d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />
-              )}
-            </svg>
-          </button>
-        </div>
+            {mobileOpen ? (
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            ) : (
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+              />
+            )}
+          </svg>
+        </button>
       </div>
 
       {mobileOpen && (
-        <nav className="border-t border-line px-4 py-2 md:hidden" aria-label="Mobile">
-          <ul className="flex flex-col">
+        <nav
+          className="border-t border-pink-200/60 bg-white/95 px-4 py-4 md:hidden"
+          aria-label="Mobile"
+        >
+          <ul className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="focus-ring block rounded-lg px-2 py-3 text-sm" onClick={close}>
+                <a
+                  href={link.href}
+                  className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-pink-50 hover:text-pink-600"
+                  onClick={handleNavClick}
+                >
                   {link.label}
-                </Link>
+                </a>
               </li>
             ))}
+            <li>
+              <a
+                href={profile.social.email}
+                className="mt-2 block rounded-full bg-gradient-to-r from-pink-500 to-violet-500 px-3 py-2.5 text-center text-sm font-bold text-white"
+                onClick={handleNavClick}
+              >
+                Contact
+              </a>
+            </li>
           </ul>
         </nav>
       )}
