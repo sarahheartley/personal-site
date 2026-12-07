@@ -1,31 +1,16 @@
 interface SectionHeadingProps {
-  eyebrow?: string;
   title: string;
   description?: string;
-  align?: "left" | "center";
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  align = "left",
-}: SectionHeadingProps) {
-  const alignment =
-    align === "center" ? "items-center text-center" : "items-start text-left";
-
+export function SectionHeading({ title, description }: SectionHeadingProps) {
   return (
-    <div className={`flex flex-col gap-3 ${alignment}`}>
-      {eyebrow && (
-        <span className="inline-flex w-fit rounded-full border border-pink-200 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-pink-600 shadow-sm">
-          {eyebrow}
-        </span>
-      )}
-      <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-        <span className="text-gradient">{title}</span>
+    <div>
+      <h2 className="font-serif text-3xl font-medium tracking-tight text-stone-900">
+        {title}
       </h2>
       {description && (
-        <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+        <p className="mt-4 max-w-2xl leading-relaxed text-stone-700">
           {description}
         </p>
       )}
